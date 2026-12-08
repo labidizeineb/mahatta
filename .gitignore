@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.claude/
+.DS_Store
+prompt_claude_code_*.md
+backend/passerelle/comptes.json
+backend/tests/comptes_*.json
+backend/tests/flotte_test.json
+backend/flottes/

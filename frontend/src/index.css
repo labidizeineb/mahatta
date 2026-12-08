@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-arabe: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+
+  --color-asphalte: #1D232A;
+  --color-fond: #F4F5F7;
+  --color-direct: #C8102E;
+  --color-direct-clair: #F0A7B3;
+  --color-direct-fond: #FCEBEE;
+  --color-direct-texte: #A30D26;
+  --color-bleu: #1F4E8C;
+  --color-bord: #D5D9DE;
+  --color-pris: #E3E6EA;
+  --color-texte-doux: #5A636D;
+  --color-texte-pris: #4A525B;
+  --color-pointilles: #9AA2AB;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fond);
+  color: var(--color-asphalte);
+  font-family: var(--font-sans);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-bleu);
+  outline-offset: 2px;
+}
+
+@keyframes pulsation {
+  0% { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #C8102E; }
+  70% { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 16px rgba(200, 16, 46, 0); }
+  100% { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #C8102E; }
+}
+
+.siege {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+}
+
+.siege:active {
+  transform: scale(0.95);
+}
+
+.siege-recent {
+  animation: pulsation 1.6s ease-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siege,
+  .siege-recent {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes montee {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.feuille {
+  animation: montee 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.voile {
+  animation: apparition 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feuille,
+  .voile {
+    animation: none;
+  }
+}
